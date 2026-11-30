@@ -31,35 +31,24 @@
     .kicker { color: var(--accent); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.8rem; }
     ol { padding-left: 1.2rem; color: var(--muted); }
     li + li { margin-top: 0.35rem; }
-    code { color: var(--fg); }
     esp-web-install-button { --esp-tools-button-color: var(--accent); --esp-tools-button-text-color: #1a1208; }
     .install { margin: 1.6rem 0 1.8rem; }
-    label { display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.9rem; }
-    select { font: inherit; color: var(--fg); background: #121314; border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem 0.7rem; }
     footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <main>
     <p class="kicker">Wally 2026.49.1</p>
-    <h1 id="title">Install the frame firmware.</h1>
-    <p id="lead">Chrome on this computer, with the EE02 plugged in by a USB data cable. This install keeps Wi-Fi. After the splash, the frame downloads today's picture. Erase only if the installer asks on a board that has never run Wally.</p>
-    <label>Firmware
-      <select id="choice">
-        <option value="manifest.json" selected>Wally 2026.49.1</option>
-        <option disabled>────────</option>
-        <option value="manifest-interval-test.json">Interval test 26.11.20.3</option>
-        <option value="manifest-image-test.json">Image test 26.11.12</option>
-      </select>
-    </label>
+    <h1>Install the frame firmware.</h1>
+    <p>Chrome on this computer, with the EE02 plugged in by a USB data cable. This install keeps Wi-Fi. After the splash, the frame downloads today's picture. Erase only if the installer asks on a board that has never run Wally.</p>
     <div class="install">
-      <esp-web-install-button id="install" manifest="manifest.json">
+      <esp-web-install-button manifest="manifest.json">
         <button slot="activate">Connect and install</button>
         <span slot="unsupported">Use Chrome or Edge on a computer. This browser cannot reach the USB port.</span>
-        <span slot="not-allowed">Open this page at https://flash.local.p-wave.de/flash/ so Chrome can use the USB port.</span>
+        <span slot="not-allowed">Open this page at https://pixelwave.github.io/wally-firmware/ so Chrome can use the USB port.</span>
       </esp-web-install-button>
     </div>
-    <ol id="steps">
+    <ol>
       <li>Plug the frame into this computer. If no port appears, hold BOOT, tap RESET, then release BOOT and click the button again.</li>
       <li>Choose the USB serial device and let the erase finish.</li>
       <li>After erase, the panel shows a QR code. Join Wally-Setup, open the page, and enter Wi-Fi, the Wally address, and the Wally password. The Home Assistant key is under Advanced.</li>
@@ -67,46 +56,5 @@
     <footer>The refresh takes about 30 seconds and the panel may whine. That sound is the panel supply.</footer>
   </main>
   <script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js"></script>
-  <script>
-    const choice = document.querySelector("#choice");
-    const install = document.querySelector("#install");
-    const copy = {
-      "manifest.json": {
-        title: "Install the frame firmware.",
-        lead: "Chrome on this computer, with the EE02 plugged in by a USB data cable. This install keeps Wi-Fi. After the splash, the frame downloads today's picture. Erase only if the installer asks on a board that has never run Wally.",
-        steps: [
-          "Plug the frame into this computer. If no port appears, hold BOOT, tap RESET, then release BOOT and click the button again.",
-          "Choose the USB serial device and let the erase finish.",
-          "After erase, the panel shows a QR code. Join Wally-Setup, open the page, and enter Wi-Fi, the Wally address, and the Wally password. The Home Assistant key is under Advanced.",
-        ],
-      },
-      "manifest-interval-test.json": {
-        title: "Install the interval test.",
-        lead: "This build has no setup screen. Wi-Fi and the portal are already in the firmware. It pulls today's picture, checks in, draws only when the file is new, and sleeps for 5 minutes. A power cycle does the same work as the timer. Flash Wally again to restore the daily frame.",
-        steps: [
-          "Plug the frame into this computer. If no port appears, hold BOOT, tap RESET, then release BOOT and click the button again.",
-          "Choose the USB serial device and let the erase finish.",
-          "Unplug USB or leave it. The frame joins the saved network, checks in, and sleeps. It wakes itself every 5 minutes.",
-        ],
-      },
-      "manifest-image-test.json": {
-        title: "Install the image test.",
-        lead: "This build replaces the running app. It stays awake, asks for Wi-Fi again, and only displays the packed file from the conversion portal. Flash Wally again to restore the daily frame. Run it on USB while comparing pictures. Erase only if the installer asks on a board that has never run Wally.",
-        steps: [
-          "Plug the frame into this computer. If no port appears, hold BOOT, tap RESET, then release BOOT and click the button again.",
-          "Choose the USB serial device and let the erase finish.",
-          "Join Wally-Image, open the page at 192.168.4.1, and enter Wi-Fi plus the image URL. The default URL is the conversion portal on this lab.",
-        ],
-      },
-    };
-    function apply() {
-      const next = copy[choice.value];
-      install.manifest = choice.value;
-      document.querySelector("#title").textContent = next.title;
-      document.querySelector("#lead").textContent = next.lead;
-      document.querySelector("#steps").innerHTML = next.steps.map((step) => `<li>${step}</li>`).join("");
-    }
-    choice.addEventListener("change", apply);
-  </script>
 </body>
 </html>
